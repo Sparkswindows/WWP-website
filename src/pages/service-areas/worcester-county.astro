@@ -1,0 +1,75 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Faq from '../../components/Faq.astro';
+import Band from '../../components/Band.astro';
+import { AREAS } from '../../data/site';
+import { faqSchema, serviceSchema, crumbs } from '../../data/schema';
+
+const towns = [
+  ['Worcester', 'Downtown storefronts, offices and medical buildings, plus the commercial strips on the city’s main roads.'],
+  ['Shrewsbury', 'Retail plazas and professional offices along Route 9, with heavy traffic film on street-facing glass.'],
+  ['Westborough', 'Office parks and corporate campuses near I-495 and Route 9, with large curtain-wall and entry glass.'],
+  ['Northborough', 'Retail, restaurants and small office buildings along Route 20 and Route 9.'],
+  ['Grafton', 'Village businesses, professional offices and a growing mix of residential properties.'],
+];
+const faq = [
+  { q: 'Which Worcester County towns do you serve?', a: 'Worcester, Shrewsbury, Westborough, Northborough and Grafton, plus nearby towns. <span class="ph">[Confirm full town list]</span>' },
+  { q: 'Do you clean homes in Worcester County?', a: 'Yes, select residential jobs. Our main focus here is commercial. <a href="/residential-window-cleaning/">See residential window cleaning</a>.' },
+  { q: 'How often should a Worcester County storefront be cleaned?', a: 'Most storefronts on busy roads need weekly or biweekly service. Offices usually do well monthly, and multi-story exteriors quarterly.' },
+  { q: 'Can one account cover several locations?', a: 'Yes. Several buildings can share one account, one point of contact and one monthly invoice.' },
+];
+---
+<Base
+  title="Window Cleaning in Worcester County, MA | WWP"
+  description="Commercial window cleaning across Worcester County: Worcester, Shrewsbury, Westborough, Northborough and Grafton. Recurring routes and free bids."
+  schema={[
+    serviceSchema({ name: 'Window Cleaning in Worcester County, MA', type: 'Commercial Window Cleaning', path: '/service-areas/worcester-county/', description: 'Commercial-first window cleaning across Worcester County, with select residential work.', areas: ['Worcester County', ...AREAS.worcester.towns], business: true }),
+    faqSchema(faq),
+    crumbs([['Service Areas', '/service-areas/'], ['Worcester County', '/service-areas/worcester-county/']]),
+  ]}
+>
+  <Hero
+    h1="Window Cleaning in Worcester County · Worcester, Shrewsbury & Westborough"
+    display="Worcester County, on schedule."
+    lead="Commercial window cleaning for storefronts, office parks and managed properties from Worcester to Westborough. Set routes, early or after-hours visits, and one invoice."
+    primary={{ label: 'Request a custom quote', href: '/contact/?type=commercial' }}
+    secondary={{ label: 'Commercial services', href: '/commercial-window-cleaning/' }}
+  />
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><Eyebrow text="Towns we serve" /><h2 data-reveal>Across Worcester County</h2></div>
+      <div class="grid">{towns.map(([t, d], i) => <div class="card" data-reveal data-delay={String((i % 3) * 0.08)}><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap narrow">
+      <div class="head"><Eyebrow text="Local conditions" /><h2 data-reveal>What Worcester County glass deals with</h2></div>
+      <ul class="ticks" data-reveal>
+        <li><strong>Road film</strong> on storefronts along Route 9, Route 20 and other busy corridors.</li>
+        <li><strong>Fingerprints and smudges</strong> on high-traffic entry doors, the first thing customers touch.</li>
+        <li><strong>Large curtain-wall glass</strong> on office parks near I-495 and I-290.</li>
+        <li><strong>Winter salt spray</strong> from plowed lots and roads, through to spring.</li>
+      </ul>
+      <p data-reveal>That’s why we recommend a recurring route here instead of one-off cleans. A route also means predictable costs: you know what each visit costs and when the crew will be there, and nobody on your team has to remember to call us.</p>
+      <p data-reveal>Spring is the busiest time to start. Once winter salt and sand are gone, a first full clean resets the glass, and a regular route keeps it that way through summer and fall.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="head"><Eyebrow text="What we recommend" /><h2 data-reveal>The right plan for a Worcester County property</h2></div>
+      <p data-reveal><strong>Storefronts and restaurants</strong> on busy roads usually need a weekly or biweekly route. Entry doors pick up fingerprints daily and road film builds fast, so a short, frequent visit keeps glass sharp for less than an occasional deep clean.</p>
+      <p data-reveal><strong>Offices and medical buildings</strong> usually do well on a monthly plan for entries and lobby glass, with a quarterly clean of the full exterior. Visits can run before opening or after close so patients, clients and staff aren’t disturbed.</p>
+      <p data-reveal><strong>Office parks and multi-story buildings</strong> get a site walk first. We check heights, access and glass area, then quote a fixed price per visit. Water-fed poles reach most upper floors from the ground.</p>
+      <p data-reveal><strong>Property managers</strong> with several buildings can put them all on one account with one point of contact and one monthly invoice. Homes in Worcester County are welcome too; see <a href="/residential-window-cleaning/">residential window cleaning</a>.</p>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap narrow">
+      <div class="head"><Eyebrow text="FAQ" /><h2 data-reveal>Worcester County window cleaning questions</h2></div>
+      <Faq items={faq} />
+    </div>
+  </section>
+  <Band title="Get your property on a route." text="Free site walk and written bid for businesses across Worcester County." cta="Request a custom quote" href="/contact/?type=commercial" />
+</Base>

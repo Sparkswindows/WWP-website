@@ -1,0 +1,13 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Privacy Policy | Window Washing Pro" description="How Window Washing Pro handles the information you send through our quote form: what we collect, why, and how to ask us to delete it.">
+  <section class="section"><div class="wrap narrow">
+    <h1 style="font-size:clamp(40px,5vw,64px);margin-bottom:28px">Privacy policy</h1>
+    <p>When you send our quote form, we collect your name, phone, email, property address and the details you type. We use them only to reply to your request and, if you book, to schedule and invoice the work.</p>
+    <p>We don’t sell or share your information for marketing. Form submissions are delivered to us by email through our form provider.</p>
+    <p>To see or delete what we hold about you, email <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.</p>
+    <p class="mute"><span class="ph">[Have this reviewed before launch, and add any analytics tool you install]</span></p>
+  </div></section>
+</Base>

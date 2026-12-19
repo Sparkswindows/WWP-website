@@ -1,0 +1,100 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Trust from '../components/Trust.astro';
+import Ticker from '../components/Ticker.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Statement from '../components/Statement.astro';
+import Packages from '../components/Packages.astro';
+import Faq from '../components/Faq.astro';
+import Band from '../components/Band.astro';
+import { ALL_TOWNS, AREAS } from '../data/site';
+import { faqSchema } from '../data/schema';
+
+const faq = [
+  { q: 'Where does Window Washing Pro work?', a: 'Two regions of Massachusetts: the Berkshires (Lenox, Stockbridge, Great Barrington, Williamstown and surrounding towns), where we focus on homes, and Worcester County (Worcester, Shrewsbury, Westborough, Northborough and Grafton), where we focus on businesses and managed properties.' },
+  { q: 'Do you clean homes or businesses?', a: 'Both. Homes get our Silver, Gold or Sapphire packages. Businesses get a custom quote and a recurring schedule built around their hours.' },
+  { q: 'How much does window cleaning cost?', a: 'It depends on how many windows you have, how high they are and which package you choose. Every quote is free and written down before anything is booked.' },
+  { q: 'How do I get a quote?', a: 'Fill out the <a href="/contact/">quote form</a> or call <a href="tel:+14132248455">413-224-8455</a>. Tell us the address and roughly how many windows, and we reply with a clear price.' },
+];
+---
+<Base
+  title="Window Cleaning in the Berkshires & Worcester County | WWP"
+  description="Professional window cleaning for Berkshire homes and Worcester County businesses. Trained crews, clear packages, free written quotes. Window Washing Pro."
+  schema={[faqSchema(faq)]}
+>
+  <Hero
+    visual
+    h1="Window Cleaning · The Berkshires & Worcester County, MA"
+    display="Clear glass. Zero hassle."
+    lead="Professional window cleaning for homes across the Berkshires and businesses across Worcester County. Trained crews, simple packages and a written quote before anything is booked."
+    primary={{ label: 'Get a free quote', href: '/contact/' }}
+    secondary={{ label: 'See packages', href: '/packages/' }}
+  />
+  <Trust />
+  <Ticker items={ALL_TOWNS} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><Eyebrow text="Choose your service" /><h2 data-reveal>Two regions. Two specialties.</h2></div>
+      <div class="split">
+        <a class="card lane" href="/residential-window-cleaning/" data-reveal>
+          <span class="tag">Residential · {AREAS.berkshires.name}</span>
+          <h3>Homes in the Berkshires</h3>
+          <p>Historic colonials, lake houses and second homes from Williamstown to Great Barrington. Inside and out, screens and tracks, with packages that make the choice easy.</p>
+          <span class="go">Residential window cleaning →</span>
+        </a>
+        <a class="card lane" href="/commercial-window-cleaning/" data-reveal data-delay="0.12">
+          <span class="tag">Commercial · {AREAS.worcester.name}</span>
+          <h3>Businesses in Worcester County</h3>
+          <p>Storefronts, offices, medical buildings and managed properties from Worcester to Westborough. Scheduled routes, one point of contact, one invoice.</p>
+          <span class="go">Commercial window cleaning →</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <Statement text="Built by experienced window cleaning business owners who came together to run the most professional window cleaning team in Massachusetts." />
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head"><Eyebrow text="Residential packages" /><h2 data-reveal>Choose your clean</h2></div>
+      <Packages />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><Eyebrow text="How it works" /><h2 data-reveal>Three steps to clear glass</h2></div>
+      <div class="grid">
+        {[
+          ['01', 'Request a quote', 'Tell us the address, roughly how many windows, and the package or schedule you want.'],
+          ['02', 'Get a written price', 'You get a clear price and a date before anything is booked.'],
+          ['03', 'We clean and check', 'A trained crew does the work, and the crew lead checks every window before leaving.'],
+        ].map(([n, t, d], i) => (
+          <div class="card" data-reveal data-delay={String(i * 0.1)}><span class="tag">{n}</span><h3>{t}</h3><p>{d}</p></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap narrow">
+      <div class="head"><Eyebrow text="Questions" /><h2 data-reveal>Window cleaning FAQ</h2></div>
+      <Faq items={faq} />
+      <p class="mute" style="margin-top:18px"><a href="/faq/">More questions and answers →</a></p>
+    </div>
+  </section>
+
+  <Band title="Ready for clearer windows?" text="Get a free written quote for your home in the Berkshires or your business in Worcester County." />
+</Base>
+
+<style>
+  .split { display: grid; gap: 22px; grid-template-columns: 1fr 1fr; }
+  .lane { display: flex; flex-direction: column; color: var(--text); min-height: 280px; padding: 38px 32px; }
+  .lane h3 { font-size: clamp(28px, 3vw, 38px); }
+  .lane .go { margin-top: auto; padding-top: 18px; font: 700 16px/1 var(--display); letter-spacing: 2px; text-transform: uppercase; color: var(--gold-hi); transition: transform .25s; }
+  .lane:hover .go { transform: translateX(6px); }
+  .narrow { max-width: 860px; }
+  @media (max-width: 800px) { .split { grid-template-columns: 1fr; } }
+</style>

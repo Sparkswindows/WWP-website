@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Statement from '../components/Statement.astro';
+import Band from '../components/Band.astro';
+import { crumbs } from '../data/schema';
+---
+<Base
+  title="About Window Washing Pro | Professional Window Cleaning"
+  description="Window Washing Pro was formed by experienced window cleaning business owners to build the most professional window cleaning team in Massachusetts."
+  schema={[crumbs([['About', '/about/']])]}
+>
+  <Hero
+    h1="About Window Washing Pro"
+    display="Run like a unit."
+    lead="Window Washing Pro was formed by experienced window cleaning business owners who came together for one reason: to build the most professional window cleaning team in Massachusetts."
+    primary={{ label: 'Get a free quote', href: '/contact/' }}
+  />
+  <Statement text="The owners run the business. Trained crews do the work. Every job is checked before we leave." />
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><Eyebrow text="How we operate" /><h2 data-reveal>Discipline on every job</h2></div>
+      <div class="grid">
+        {[
+          ['Owners on the accounts', 'You deal with the people who own the company: quotes, scheduling and anything that needs fixing.'],
+          ['Trained, uniformed crews', 'Every crew works to the same checklist, so the result is the same no matter who shows up.'],
+          ['Checked before we leave', 'A crew lead walks every window before the job is called done.'],
+          ['Clear, written pricing', 'You see the price in writing before anything is booked. No surprises on the day.'],
+        ].map(([t, d], i) => <div class="card" data-reveal data-delay={String(i * 0.08)}><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap narrow">
+      <div class="head"><Eyebrow text="Where we work" /><h2 data-reveal>Focused on two regions</h2></div>
+      <p data-reveal>We serve homes across <a href="/service-areas/berkshires/">the Berkshires</a> and businesses across <a href="/service-areas/worcester-county/">Worcester County</a>. Staying focused means our crews know the buildings, the routes and the weather in both.</p>
+      <p data-reveal><span class="ph">[Add founder names, photo and years of experience once confirmed]</span></p>
+    </div>
+  </section>
+  <Band title="Work with a professional team." text="Get a free written quote for your home or business." />
+</Base>

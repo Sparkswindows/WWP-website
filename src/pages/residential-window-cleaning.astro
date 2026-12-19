@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Trust from '../components/Trust.astro';
+import Ticker from '../components/Ticker.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Packages from '../components/Packages.astro';
+import Faq from '../components/Faq.astro';
+import Band from '../components/Band.astro';
+import { AREAS, SITE } from '../data/site';
+import { faqSchema, serviceSchema, crumbs } from '../data/schema';
+
+const faq = [
+  { q: 'Do I need to be home?', a: 'For interior cleaning, someone needs to let the crew in. Exterior-only cleans can usually be done while you are out, and second homes can be cleaned while you are away once access is arranged.' },
+  { q: 'Do you clean screens and tracks?', a: 'Yes. Screens removed and washed, plus deep-cleaned tracks and sills, come with Gold and Sapphire and can be added to Silver.' },
+  { q: 'How often should Berkshire homes have their windows cleaned?', a: 'Most homes do well with two cleans a year: late spring after pollen season and fall after the leaves drop. Homes near a lake, a dirt road or heavy tree cover may want the outside done more often.' },
+  { q: 'Do you handle second homes and seasonal properties?', a: 'Yes. We can schedule an opening clean before your season and a closing clean after it, so the house is ready when you arrive.' },
+  { q: 'Can you clean older or divided-light windows?', a: 'Yes. Many Berkshire homes have older sashes, wavy glass and many small panes. We clean them by hand and take extra care with old glazing.' },
+  { q: 'Are you insured?', a: SITE.insured ?? '<span class="ph">[Confirm insurance details before launch]</span>' },
+];
+---
+<Base
+  title="Residential Window Cleaning in the Berkshires, MA | WWP"
+  description="Residential window cleaning in the Berkshires: Lenox, Stockbridge, Great Barrington and Williamstown. Inside and out, screens and tracks. Free quotes."
+  schema={[
+    serviceSchema({ name: 'Residential Window Cleaning in the Berkshires, MA', type: 'Residential Window Cleaning', path: '/residential-window-cleaning/', description: 'Interior and exterior window cleaning for homes across the Berkshires, with Silver, Gold and Sapphire packages.', areas: ['Berkshire County', ...AREAS.berkshires.towns] }),
+    faqSchema(faq),
+    crumbs([['Residential Window Cleaning', '/residential-window-cleaning/']]),
+  ]}
+>
+  <Hero
+    visual
+    h1="Residential Window Cleaning · The Berkshires, MA"
+    display="Spotless windows. Zero hassle."
+    lead="Residential window cleaning for homes across the Berkshires — Lenox, Stockbridge, Great Barrington, Williamstown and the towns between. Simple packages, honest pricing and a crew you can trust in your home."
+    primary={{ label: 'Get a free quote', href: '/contact/?type=residential' }}
+    secondary={{ label: 'See packages', href: '#packages' }}
+  />
+  <Trust />
+  <Ticker items={AREAS.berkshires.towns.concat(['Lee', 'Pittsfield', 'Berkshire County'])} />
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><Eyebrow text="Built for Berkshire homes" /><h2 data-reveal>Home window cleaning that respects the house</h2></div>
+      <div class="cols">
+        <div data-reveal>
+          <p>Berkshire homes are not cookie-cutter. There are nineteenth-century colonials in Stockbridge with wavy original glass, lake houses that take on spray and pollen all summer, and second homes in Lenox that sit closed for months. Each needs a different approach.</p>
+          <p>Our crews clean every pane by hand, inside and out. For upper floors we use water-fed poles that rinse with purified water, so glass dries spot-free without ladders against your siding. Screens get labeled and go back in the right window. Drop cloths go down inside. When we leave, the only thing that changed is the view.</p>
+        </div>
+        <ul class="ticks" data-reveal data-delay="0.1">
+          <li>Historic and divided-light windows cleaned by hand</li>
+          <li>Second-story and hard-to-reach glass from the ground</li>
+          <li>Opening and closing cleans for seasonal homes</li>
+          <li>Screens, tracks and sills on Gold and Sapphire</li>
+          <li>A written quote before anything is booked</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="packages">
+    <div class="wrap">
+      <div class="head"><Eyebrow text="Packages" /><h2 data-reveal>Choose your clean</h2><p class="lead" data-reveal style="margin-top:18px">Three levels of residential window cleaning. <a href="/packages/">Compare every detail →</a></p></div>
+      <Packages />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><Eyebrow text="Add-ons" /><h2 data-reveal>Built around your home</h2></div>
+      <div class="grid">
+        {[
+          ['High-access glass', 'Ladder-required, extra-tall or hard-to-reach windows, quoted after we see them.'],
+          ['Screens only', 'Just the screens removed, washed and reinstalled.'],
+          ['Track & sill detail', 'Deep clean of tracks and sills on any package.'],
+          ['Hard-water spots', 'Mineral spots from sprinklers and well water, assessed on site.'],
+        ].map(([t, d], i) => <div class="card" data-reveal data-delay={String(i * 0.08)}><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head"><Eyebrow text="Service area" /><h2 data-reveal>Serving the Berkshires</h2></div>
+      <p data-reveal>We clean homes throughout Berkshire County, including Lenox, Stockbridge, Great Barrington and Williamstown. <span class="ph">[Confirm full town list]</span> We also take select residential jobs in Worcester County. <a href="/service-areas/berkshires/">See the Berkshires service area</a>, or if you need work on a business, see <a href="/commercial-window-cleaning/">commercial window cleaning</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="head"><Eyebrow text="FAQ" /><h2 data-reveal>Residential window cleaning questions</h2></div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <Band title="Ready for clearer windows?" text="Get a free residential window cleaning quote for your Berkshire home." />
+</Base>
+<style>
+  .cols { display: grid; grid-template-columns: 1.3fr 1fr; gap: 48px; align-items: start; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; gap: 24px; } }
+</style>

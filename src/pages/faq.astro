@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Faq from '../components/Faq.astro';
+import Band from '../components/Band.astro';
+import { SITE } from '../data/site';
+import { faqSchema, crumbs } from '../data/schema';
+
+const groups = [
+  { title: 'Getting a quote', items: [
+    { q: 'How much does window cleaning cost?', a: 'It depends on how many windows you have, how high they are and which package or schedule you choose. Every quote is free and written down before anything is booked.' },
+    { q: 'How do I get a quote?', a: `Use the <a href="/contact/">quote form</a> or call <a href="${SITE.phoneHref}">${SITE.phone}</a>. Tell us the address and roughly how many windows.` },
+    { q: 'Where do you work?', a: 'Homes across the Berkshires and businesses across Worcester County, Massachusetts. See <a href="/service-areas/">service areas</a>.' },
+  ]},
+  { title: 'The clean', items: [
+    { q: 'Do I need to be home?', a: 'For interior cleaning, someone needs to let the crew in. Exterior-only cleans can usually be done while you are out.' },
+    { q: 'What if it rains?', a: 'Light rain usually doesn’t affect the result. If the weather is bad enough to matter, we reschedule with you.' },
+    { q: 'How often should windows be cleaned?', a: 'Homes: twice a year, spring and fall. Storefronts: weekly or biweekly. Offices: monthly. Multi-story exteriors: quarterly.' },
+    { q: 'Can you clean upper floors?', a: 'Yes. Water-fed poles with purified water reach most upper-floor glass from the ground and dry spot-free.' },
+  ]},
+  { title: 'Trust and payment', items: [
+    { q: 'Are you insured?', a: SITE.insured ?? '<span class="ph">[Confirm insurance details before launch]</span>' },
+    { q: 'Do you guarantee your work?', a: SITE.guarantee ?? '<span class="ph">[Confirm guarantee before launch]</span>' },
+    { q: 'How do I pay?', a: '<span class="ph">[Add payment methods and when payment is due]</span>' },
+  ]},
+];
+---
+<Base
+  title="Window Cleaning FAQ | Window Washing Pro"
+  description="Window cleaning FAQ: pricing, quotes, service areas, scheduling, weather, upper floors, insurance and payment. Free quotes for homes and businesses."
+  schema={[faqSchema(groups.flatMap((g) => g.items)), crumbs([['FAQ', '/faq/']])]}
+>
+  <Hero h1="Window Cleaning FAQ" display="Straight answers." lead="Everything people ask before booking: pricing, scheduling, weather, upper floors and more." primary={{ label: 'Get a free quote', href: '/contact/' }} />
+  {groups.map((g, i) => (
+    <section class:list={['section', { alt: i % 2 === 1 }]}>
+      <div class="wrap narrow">
+        <div class="head"><Eyebrow text={`0${i + 1} · ${g.title}`} /><h2 data-reveal>{g.title}</h2></div>
+        <Faq items={g.items} />
+      </div>
+    </section>
+  ))}
+  <Band title="Still have a question?" text="Call us or send the quote form. We reply within one business day." />
+</Base>

@@ -1,0 +1,5 @@
+---
+import DecryptedText from './bits/DecryptedText';
+const { text } = Astro.props as { text: string };
+---
+<p class="eyebrow"><DecryptedText client:visible text={text} animateOn="view" speed={40} sequential revealDirection="start" /></p>

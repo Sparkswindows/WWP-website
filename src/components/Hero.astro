@@ -1,0 +1,45 @@
+---
+import SplitText from './bits/SplitText';
+import Magnet from './bits/Magnet';
+import DragToClean from './DragToClean';
+import { SITE } from '../data/site';
+
+interface Props {
+  h1: string;          // keyword line — the page's H1
+  display: string;     // big animated promise line
+  lead: string;
+  primary: { label: string; href: string };
+  secondary?: { label: string; href: string };
+  visual?: boolean;    // show the drag-to-clean pane
+}
+const { h1, display, lead, primary, secondary, visual = false } = Astro.props;
+---
+<section class:list={['hero', { 'hero-visual': visual }]}>
+  <div class="wrap hero-in">
+    <div class="hero-copy">
+      <h1 class="hero-h1">{h1}</h1>
+      <SplitText client:load text={display} tag="p" className="display" splitType="words" delay={70} duration={0.9} trigger="load" textAlign="left" />
+      <p class="lead" data-reveal data-delay="0.35">{lead}</p>
+      <div class="btns" data-reveal data-delay="0.5">
+        <Magnet client:visible padding={60} magnetStrength={4} wrapperClassName="mag" innerClassName="mag-in">
+          <a class="btn btn-primary" href={primary.href}>{primary.label}</a>
+        </Magnet>
+        {secondary && <a class="btn btn-ghost" href={secondary.href}>{secondary.label}</a>}
+      </div>
+      <p class="call" data-reveal data-delay="0.6">Or call <a href={SITE.phoneHref}>{SITE.phone}</a></p>
+    </div>
+    {visual && <div class="hero-art" data-reveal data-delay="0.3"><DragToClean client:visible /></div>}
+  </div>
+</section>
+
+<style>
+  .hero { position: relative; padding: clamp(72px, 10vw, 128px) 0 clamp(64px, 8vw, 104px); background: radial-gradient(ellipse 60% 70% at 85% 0%, rgba(255,255,255,.06), transparent 70%), linear-gradient(180deg, #0d0f11, var(--black)); border-bottom: 3px solid var(--gold); overflow: hidden; }
+  .hero-in { display: grid; gap: 48px; align-items: center; }
+  .hero-visual .hero-in { grid-template-columns: 1.15fr .85fr; }
+  .hero-h1 { font: 700 15px/1.4 var(--display); letter-spacing: 3.5px; margin-bottom: 18px; background: linear-gradient(100deg, var(--gold) 40%, #f6e7ad 50%, var(--gold) 60%) 0 0/300% 100%; -webkit-background-clip: text; background-clip: text; color: transparent; animation: shine 5s linear infinite; }
+  @keyframes shine { from { background-position: 100% 0 } to { background-position: -200% 0 } }
+  @media (prefers-reduced-motion: reduce) { .hero-h1 { animation: none; } }
+  .hero :global(.display) { margin-bottom: 26px; }
+  .hero .lead { margin-bottom: 30px; }
+  @media (max-width: 900px) { .hero-visual .hero-in { grid-template-columns: 1fr; } .hero-h1 { font-size: 13px; letter-spacing: 2.4px; } }
+</style>

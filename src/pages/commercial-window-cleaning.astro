@@ -1,0 +1,115 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Trust from '../components/Trust.astro';
+import Ticker from '../components/Ticker.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Faq from '../components/Faq.astro';
+import Band from '../components/Band.astro';
+import { AREAS, SITE } from '../data/site';
+import { faqSchema, serviceSchema, crumbs } from '../data/schema';
+
+const faq = [
+  { q: 'What areas do you cover for commercial work?', a: 'Our commercial focus is Worcester County: Worcester, Shrewsbury, Westborough, Northborough, Grafton and the surrounding business corridors. We also serve businesses in the Berkshires.' },
+  { q: 'Can you work outside business hours?', a: 'Yes. Storefront routes usually run early in the morning so glass is clean at open, and offices and medical buildings can be done after hours. <span class="ph">[Confirm hours you can offer]</span>' },
+  { q: 'Do you offer recurring service?', a: 'Yes: weekly, biweekly, monthly or quarterly, or a one-time clean. <span class="ph">[Confirm contract terms]</span>' },
+  { q: 'Can you send a certificate of insurance (COI)?', a: SITE.insured ? 'Yes. Tell us who should be listed and we send it before the first visit.' : '<span class="ph">[Confirm insurance and COI turnaround before launch]</span>' },
+  { q: 'How do you handle multi-story buildings?', a: 'We plan access before any work starts. Water-fed poles reach most upper-floor glass from the ground, and we tell you up front if a building needs anything more.' },
+  { q: 'How is billing handled?', a: 'Recurring clients get one invoice per month. <span class="ph">[Confirm terms, e.g. net-30]</span>' },
+];
+---
+<Base
+  title="Commercial Window Cleaning in Worcester County, MA | WWP"
+  description="Commercial window cleaning in Worcester, Shrewsbury, Westborough and across Worcester County. Recurring routes for storefronts, offices and properties."
+  schema={[
+    serviceSchema({ name: 'Commercial Window Cleaning in Worcester County, MA', type: 'Commercial Window Cleaning', path: '/commercial-window-cleaning/', description: 'Scheduled window cleaning for storefronts, offices and managed properties in Worcester County and the Berkshires. Every job quoted individually.', areas: ['Worcester County', ...AREAS.worcester.towns, 'Berkshire County'], business: true }),
+    faqSchema(faq),
+    crumbs([['Commercial Window Cleaning', '/commercial-window-cleaning/']]),
+  ]}
+>
+  <Hero
+    h1="Commercial Window Cleaning · Worcester County, MA"
+    display="Clean glass. Better first impressions."
+    lead="Commercial window cleaning for storefronts, offices and managed properties across Worcester County — Worcester, Shrewsbury, Westborough, Northborough and Grafton — with service in the Berkshires too. Scheduled, on time, every time."
+    primary={{ label: 'Request a custom quote', href: '/contact/?type=commercial' }}
+    secondary={{ label: 'Who we serve', href: '#who' }}
+  />
+  <Trust />
+  <Ticker items={AREAS.worcester.towns.concat(['Marlborough', 'Auburn', 'Millbury', 'Pittsfield', 'Lenox'])} />
+
+  <section class="section" id="who">
+    <div class="wrap">
+      <div class="head"><Eyebrow text="Who we serve" /><h2 data-reveal>Commercial window washing for Worcester County businesses</h2></div>
+      <div class="grid">
+        {[
+          ['Storefronts & retail', 'Door and display glass kept spotless on a weekly or biweekly route, done before you open.'],
+          ['Offices', 'Entry, lobby and exterior glass on a monthly or quarterly plan, scheduled around your staff.'],
+          ['Medical & professional', 'A clean, professional first impression for patients and clients, done after hours.'],
+          ['Property managers', 'Several buildings on one account, one point of contact and one invoice.'],
+          ['Restaurants', 'Front and patio glass cleaned early so the room looks right at open.'],
+          ['Multi-unit & condos', 'Common areas and exteriors planned around residents.'],
+        ].map(([t, d], i) => <div class="card" data-reveal data-delay={String((i % 3) * 0.08)}><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+      <p class="mute" style="margin-top:18px"><span class="ph">[Remove any building type you don’t serve]</span></p>
+    </div>
+  </section>
+
+  <section class="section panel">
+    <div class="wrap cols">
+      <div>
+        <div class="head"><Eyebrow text="Service plans" /><h2 data-reveal>Built around your schedule</h2></div>
+        <p data-reveal>Commercial buyers don’t want a menu. They want glass that is always clean without thinking about it. So we set a route, show up on it, and check the work every visit.</p>
+      </div>
+      <div class="plans">
+        {[
+          ['Weekly & biweekly', 'Storefronts, restaurants, dealerships: high-touch glass.'],
+          ['Monthly', 'Offices, medical buildings and professional suites.'],
+          ['Quarterly & one-time', 'Multi-story exteriors, HOAs and post-construction cleanup.'],
+        ].map(([t, d], i) => <div class="card" data-reveal data-delay={String(i * 0.1)}><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><Eyebrow text="Why WWP" /><h2 data-reveal>Easy to hire. Easy to keep.</h2></div>
+      <div class="grid">
+        {[
+          ['One point of contact', 'The owners run the accounts. You call one person for scheduling, questions or a re-clean.'],
+          ['Minimal disruption', 'Early-morning and after-hours visits keep customers and staff undisturbed.'],
+          ['Insured, COI on request', SITE.insured ?? 'Coverage details confirmed before launch.'],
+          ['One simple invoice', 'One monthly invoice per account, however many buildings.'],
+        ].map(([t, d], i) => <div class="card" data-reveal data-delay={String(i * 0.08)}><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap">
+      <div class="head"><Eyebrow text="Getting started" /><h2 data-reveal>From walk-through to routine</h2></div>
+      <div class="grid">
+        {[
+          ['01', 'Site walk', 'We visit, or review your photos, to count glass and check access.'],
+          ['02', 'Written bid', 'A fixed per-visit or monthly price, usually within one business day.'],
+          ['03', 'Scheduled route', 'Your property goes on a route at the frequency you choose.'],
+          ['04', 'Quality check', 'The crew lead checks every area before leaving.'],
+        ].map(([n, t, d], i) => <div class="card" data-reveal data-delay={String(i * 0.08)}><span class="tag">{n}</span><h3>{t}</h3><p>{d}</p></div>)}
+      </div>
+      <p data-reveal style="margin-top:28px">Serving Worcester, Shrewsbury, Westborough, Northborough, Grafton and the rest of Worcester County. <a href="/service-areas/worcester-county/">See the Worcester County service area</a>. For homes, see <a href="/residential-window-cleaning/">residential window cleaning</a>.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="head"><Eyebrow text="FAQ" /><h2 data-reveal>Commercial window cleaning questions</h2></div>
+      <Faq items={faq} />
+    </div>
+  </section>
+
+  <Band title="Let’s keep your glass sharp." text="Request a free site walk and a written bid for your Worcester County property." cta="Request a custom quote" href="/contact/?type=commercial" />
+</Base>
+<style>
+  .cols { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+  .plans { display: grid; gap: 16px; }
+  @media (max-width: 860px) { .cols { grid-template-columns: 1fr; } }
+</style>

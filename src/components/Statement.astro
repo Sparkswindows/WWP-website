@@ -1,0 +1,13 @@
+---
+import ScrollReveal from './bits/ScrollReveal';
+const { text } = Astro.props as { text: string };
+---
+<section class="section statement"><div class="wrap">
+  <ScrollReveal client:visible baseOpacity={0.12} enableBlur blurStrength={4} baseRotation={2} textClassName="stmt">{text}</ScrollReveal>
+</div></section>
+<style>
+  .statement :global(.scroll-reveal) { margin: 0; }
+  .statement :global(.stmt) { font: 700 clamp(30px, 4.4vw, 56px)/1.12 var(--display); text-transform: uppercase; color: var(--silver-hi); letter-spacing: .5px; }
+  .statement :global(.scroll-reveal) ::after { display: none; }
+  .statement :global(h2.scroll-reveal::after) { display: none; }
+</style>

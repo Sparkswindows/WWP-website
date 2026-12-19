@@ -1,0 +1,36 @@
+---
+import SpotlightCard from './bits/SpotlightCard';
+import { PACKAGES } from '../data/site';
+const accent: Record<string, string> = { silver: '#c0c5cc', gold: '#c9a227', sapphire: '#3d7eeb' };
+const glow: Record<string, string> = { silver: 'rgba(192,197,204,0.22)', gold: 'rgba(201,162,39,0.28)', sapphire: 'rgba(61,126,235,0.32)' };
+---
+<div class="pk-grid">
+  {PACKAGES.map((p, i) => (
+    <div data-reveal data-delay={String(i * 0.12)}>
+      <SpotlightCard client:visible className={`pk pk-${p.id}`} spotlightColor={glow[p.id]} theme="dark">
+        <div class="pk-in" style={`--acc:${accent[p.id]}`}>
+          {p.popular && <span class="pk-badge">Most popular</span>}
+          <h3 class="pk-name">{p.name}</h3>
+          <p class="pk-tag">{p.tagline}</p>
+          <ul class="ticks">{p.includes.map((x) => <li>{x}</li>)}</ul>
+          <p class="mute"><strong style="color:var(--silver-hi)">Best for:</strong> {p.bestFor}</p>
+          <a class:list={['btn', p.id === 'sapphire' ? 'btn-primary' : 'btn-ghost']} href={`/contact/?package=${p.id}`}>Get a {p.name} quote</a>
+        </div>
+      </SpotlightCard>
+    </div>
+  ))}
+</div>
+<p class="mute pk-note">Every home is different, so every quote is free and based on your windows. Not sure which fits? <a href="/contact/">Tell us about your home</a> and we'll recommend one.</p>
+
+<style>
+  .pk-grid { display: grid; gap: 22px; grid-template-columns: repeat(3, 1fr); align-items: stretch; }
+  .pk-grid > div { display: flex; }
+  :global(.spotlight-card.pk) { border-radius: 0; clip-path: var(--cut); padding: 0; width: 100%; --spotlight-card-surface: #15181c; border: 1px solid var(--line); }
+  .pk-in { position: relative; padding: 38px 28px 30px; height: 100%; display: flex; flex-direction: column; box-shadow: inset 0 5px 0 var(--acc); }
+  .pk-in .btn { margin-top: auto; }
+  .pk-name { font-size: 44px; background: linear-gradient(180deg, #fff, var(--acc)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .pk-tag { font: 600 14px/1 var(--display); letter-spacing: 3px; text-transform: uppercase; color: var(--acc); margin: 10px 0 22px; }
+  .pk-badge { position: absolute; top: 18px; right: 18px; font: 700 12px/1 var(--display); letter-spacing: 2.5px; text-transform: uppercase; padding: 7px 10px; background: var(--gold); color: var(--black); }
+  .pk-note { margin-top: 28px; text-align: center; }
+  @media (max-width: 900px) { .pk-grid { grid-template-columns: 1fr; } }
+</style>

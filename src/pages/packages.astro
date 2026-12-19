@@ -1,0 +1,72 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import Packages from '../components/Packages.astro';
+import Faq from '../components/Faq.astro';
+import Band from '../components/Band.astro';
+import { PACKAGES } from '../data/site';
+import { faqSchema, crumbs } from '../data/schema';
+
+const rows = ['Interior and exterior glass', 'Basic sill wipe-down', 'Screens removed and washed', 'Deep-cleaned tracks and sills', 'Frame and sash wipe-down', 'Cobweb removal', 'Hydrophobic glass sealant'];
+const has = (id: string, i: number) => (id === 'silver' ? i < 2 : id === 'gold' ? i < 6 : true);
+const faq = [
+  { q: 'Why don’t you list prices?', a: 'Every home has a different number of windows, heights and access. Instead of a guess, you get a free written price for your home before anything is booked.' },
+  { q: 'What does the Sapphire sealant do?', a: 'It is a hydrophobic coating that makes water bead and roll off the glass, so rain spots and dirt build up more slowly between cleans. <span class="ph">[Confirm how long it lasts before stating a timeframe]</span>' },
+  { q: 'Can I add screens or tracks to Silver?', a: 'Yes. Any Gold item can be added to Silver as an add-on.' },
+  { q: 'Are packages for businesses too?', a: 'Packages are built for homes. Businesses get a custom quote and a recurring schedule. See <a href="/commercial-window-cleaning/">commercial window cleaning</a>.' },
+];
+---
+<Base
+  title="Window Cleaning Packages: Silver, Gold & Sapphire | WWP"
+  description="Compare Window Washing Pro's Silver, Gold and Sapphire window cleaning packages for homes in the Berkshires. See what each includes and get a free quote."
+  schema={[faqSchema(faq), crumbs([['Packages', '/packages/']])]}
+>
+  <Hero
+    h1="Window Cleaning Packages · Silver, Gold & Sapphire"
+    display="Pick your level of clean."
+    lead="Three residential window cleaning packages, from a regular refresh to glass sealed against the weather. Every quote is free and written down first."
+    primary={{ label: 'Get a free quote', href: '/contact/?type=residential' }}
+  />
+
+  <section class="section">
+    <div class="wrap"><Packages /></div>
+  </section>
+
+  <section class="section alt">
+    <div class="wrap narrow">
+      <div class="head"><Eyebrow text="Side by side" /><h2 data-reveal>Compare every package</h2></div>
+      <div class="tbl" data-reveal>
+        <table>
+          <thead><tr><th scope="col">What’s included</th>{PACKAGES.map((p) => <th scope="col" class={`c-${p.id}`}>{p.name}</th>)}</tr></thead>
+          <tbody>{rows.map((r, i) => <tr><th scope="row">{r}</th>{PACKAGES.map((p) => <td>{has(p.id, i) ? <span class="yes" aria-label="Included">◆</span> : <span class="no" aria-label="Not included">—</span>}</td>)}</tr>)}</tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="head"><Eyebrow text="Which one fits" /><h2 data-reveal>How to choose a package</h2></div>
+      <p data-reveal><strong>Choose Silver</strong> if your windows were cleaned in the last year and you want the glass clear again, inside and out. It’s the quickest visit and the easiest way to keep a home on a regular schedule.</p>
+      <p data-reveal><strong>Choose Gold</strong> for a spring or fall clean, a move-in, or before listing a home. Screens come out and get washed, tracks and sills are deep-cleaned, and frames and sashes are wiped, so the whole window looks new, not just the glass.</p>
+      <p data-reveal><strong>Choose Sapphire</strong> if you want the clean to last. After a full Gold clean we apply a hydrophobic sealant that helps rain bead and run off, which is especially useful on lake houses, homes under heavy tree cover and hard-to-reach glass.</p>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap narrow">
+      <div class="head"><Eyebrow text="FAQ" /><h2 data-reveal>Package questions</h2></div>
+      <Faq items={faq} />
+    </div>
+  </section>
+  <Band title="Not sure which one?" text="Tell us about your home and we’ll recommend the right package with a free written quote." />
+</Base>
+<style>
+  .tbl { overflow-x: auto; border: 1px solid var(--line); background: var(--gun); }
+  table { width: 100%; border-collapse: collapse; min-width: 520px; }
+  th, td { padding: 15px 16px; border-bottom: 1px solid var(--line); text-align: center; }
+  thead th { font: 700 20px/1 var(--display); letter-spacing: 2px; text-transform: uppercase; }
+  tbody th { text-align: left; font-weight: 600; color: var(--silver-hi); }
+  .c-silver { color: #c0c5cc; } .c-gold { color: var(--gold); } .c-sapphire { color: var(--sapphire-hi); }
+  .yes { color: var(--gold); } .no { color: #4a515b; }
+</style>

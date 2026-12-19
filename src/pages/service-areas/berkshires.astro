@@ -1,0 +1,73 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Faq from '../../components/Faq.astro';
+import Band from '../../components/Band.astro';
+import { AREAS } from '../../data/site';
+import { faqSchema, serviceSchema, crumbs } from '../../data/schema';
+
+const towns = [
+  ['Lenox', 'Gilded Age cottages, inns and second homes. Large, tall windows and long stretches of glass that need careful, high-access work.'],
+  ['Stockbridge', 'Historic colonials and homes around Stockbridge Bowl. Older sashes, wavy original glass and lake spray in summer.'],
+  ['Great Barrington', 'Village homes, farmhouses and Main Street storefronts in South County. A mix of residential and small commercial glass.'],
+  ['Williamstown', 'Classic New England homes and college-town properties in North County, with heavy leaf fall and long winters.'],
+];
+const faq = [
+  { q: 'Which Berkshire towns do you serve?', a: 'Lenox, Stockbridge, Great Barrington and Williamstown, plus surrounding Berkshire County towns. <span class="ph">[Confirm full town list]</span>' },
+  { q: 'When is the best time to clean windows in the Berkshires?', a: 'Late spring, once pollen season ends, and fall, after the leaves drop and before the first freeze. Seasonal homes often book an opening and a closing clean.' },
+  { q: 'Do you clean homes while owners are away?', a: 'Yes. Exterior work never needs you home, and interior work can be done once access is arranged.' },
+  { q: 'Do you do commercial work in the Berkshires?', a: 'Yes, select commercial work: inns, storefronts and offices. <a href="/commercial-window-cleaning/">See commercial window cleaning</a>.' },
+];
+---
+<Base
+  title="Window Cleaning in Lenox, Stockbridge & the Berkshires | WWP"
+  description="Window cleaning in the Berkshires: Lenox, Stockbridge, Great Barrington and Williamstown. Historic homes, lake houses and second homes. Free quotes."
+  schema={[
+    serviceSchema({ name: 'Window Cleaning in the Berkshires, MA', type: 'Window Cleaning', path: '/service-areas/berkshires/', description: 'Residential-first window cleaning across Berkshire County, with select commercial work.', areas: ['Berkshire County', ...AREAS.berkshires.towns] }),
+    faqSchema(faq),
+    crumbs([['Service Areas', '/service-areas/'], ['The Berkshires', '/service-areas/berkshires/']]),
+  ]}
+>
+  <Hero
+    h1="Window Cleaning in the Berkshires · Lenox, Stockbridge & Great Barrington"
+    display="Berkshire homes, done right."
+    lead="From Williamstown to Great Barrington, Berkshire homes are older, taller and more varied than most. We clean them by hand, inside and out, and plan around seasonal schedules."
+    primary={{ label: 'Get a free quote', href: '/contact/?type=residential' }}
+    secondary={{ label: 'Residential packages', href: '/packages/' }}
+  />
+  <section class="section">
+    <div class="wrap">
+      <div class="head"><Eyebrow text="Towns we serve" /><h2 data-reveal>Across Berkshire County</h2></div>
+      <div class="grid">{towns.map(([t, d], i) => <div class="card" data-reveal data-delay={String(i * 0.08)}><h3>{t}</h3><p>{d}</p></div>)}</div>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap narrow">
+      <div class="head"><Eyebrow text="Local conditions" /><h2 data-reveal>What Berkshire glass deals with</h2></div>
+      <ul class="ticks" data-reveal>
+        <li><strong>Pollen and tree sap</strong> from dense hardwood cover, worst in late spring.</li>
+        <li><strong>Lake spray and hard-water spots</strong> on homes near Stockbridge Bowl and other lakes.</li>
+        <li><strong>Winter road sand and salt film</strong> on lower panes along the main routes.</li>
+        <li><strong>Old glazing and wavy glass</strong> on historic homes, which needs a gentle hand.</li>
+      </ul>
+      <p data-reveal>That is why we recommend two cleans a year here, and why our <a href="/packages/">Sapphire package</a> adds a sealant that helps water bead and run off.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap narrow">
+      <div class="head"><Eyebrow text="What we recommend" /><h2 data-reveal>The right clean for a Berkshire home</h2></div>
+      <p data-reveal><strong>Year-round homes</strong> usually do best with <a href="/packages/">Gold</a> in spring, when screens and tracks are full of pollen and winter grit, and Silver in fall. Homes on a lake or under heavy tree cover often move to <a href="/packages/">Sapphire</a>, because the sealant helps rain and spray run off instead of drying into spots.</p>
+      <p data-reveal><strong>Second homes and seasonal properties</strong> usually book an opening clean before the season and a closing clean after it. We can do the exterior without anyone home, and the interior once a key, code or caretaker is arranged, so the house is ready when you arrive.</p>
+      <p data-reveal><strong>Historic homes</strong> get extra time. Old glazing putty, divided lights and original wavy glass are cleaned by hand with soft tools, never scraped hard, and we tell you if we see glazing that needs repair.</p>
+      <p data-reveal><strong>Inns, shops and offices</strong> in Lenox, Stockbridge and Great Barrington can get a recurring schedule through our <a href="/commercial-window-cleaning/">commercial service</a>.</p>
+    </div>
+  </section>
+  <section class="section alt">
+    <div class="wrap narrow">
+      <div class="head"><Eyebrow text="FAQ" /><h2 data-reveal>Berkshires window cleaning questions</h2></div>
+      <Faq items={faq} />
+    </div>
+  </section>
+  <Band title="Book your Berkshire clean." text="Free written quotes for homes across Lenox, Stockbridge, Great Barrington, Williamstown and nearby towns." />
+</Base>

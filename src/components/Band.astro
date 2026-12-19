@@ -1,0 +1,20 @@
+---
+import { SITE } from '../data/site';
+import ShinyText from './bits/ShinyText';
+interface Props { title: string; text: string; cta?: string; href?: string }
+const { title, text, cta = 'Get a free quote', href = '/contact/' } = Astro.props;
+---
+<section class="band">
+  <div class="wrap center">
+    <p class="eyebrow" style="justify-content:center"><ShinyText client:visible text="Free written quotes" color="#c9a227" shineColor="#f6e7ad" speed={3} /></p>
+    <h2 data-reveal>{title}</h2>
+    <p class="lead" data-reveal style="margin:22px auto 30px">{text}</p>
+    <div class="btns" style="justify-content:center" data-reveal>
+      <a class="btn btn-gold" href={href}>{cta}</a>
+      <a class="btn btn-ghost" href={SITE.phoneHref}>Call {SITE.phone}</a>
+    </div>
+  </div>
+</section>
+<style>
+  .band { padding: clamp(72px, 10vw, 120px) 0; background: radial-gradient(ellipse 70% 90% at 50% 120%, rgba(15,82,186,.45), transparent 70%), var(--ink); border-top: 3px solid var(--gold); }
+</style>

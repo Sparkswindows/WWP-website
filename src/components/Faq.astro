@@ -1,0 +1,9 @@
+---
+export interface QA { q: string; a: string }
+const { items } = Astro.props as { items: QA[] };
+---
+<div class="faq">
+  {items.map((it) => (
+    <details data-reveal><summary>{it.q}</summary><div class="a"><p set:html={it.a} /></div></details>
+  ))}
+</div>

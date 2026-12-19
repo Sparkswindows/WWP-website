@@ -1,0 +1,45 @@
+---
+import Base from '../../layouts/Base.astro';
+import Hero from '../../components/Hero.astro';
+import Eyebrow from '../../components/Eyebrow.astro';
+import Band from '../../components/Band.astro';
+import { AREAS } from '../../data/site';
+import { crumbs } from '../../data/schema';
+---
+<Base
+  title="Service Areas: Berkshires & Worcester County, MA | WWP"
+  description="Window Washing Pro serves homes across the Berkshires and businesses across Worcester County, MA. See every town we cover and request a free quote."
+  schema={[crumbs([['Service Areas', '/service-areas/']])]}
+>
+  <Hero
+    h1="Window Cleaning Service Areas · The Berkshires & Worcester County, MA"
+    display="Two regions. One standard."
+    lead="We focus on two parts of Massachusetts so our crews know the buildings, the roads and the weather: the Berkshires for homes, and Worcester County for businesses."
+    primary={{ label: 'Check your address', href: '/contact/' }}
+  />
+  <section class="section">
+    <div class="wrap areas">
+      {[
+        { a: AREAS.berkshires, href: '/service-areas/berkshires/', note: 'Historic homes, lake houses and second homes. Residential first, with select commercial work.' },
+        { a: AREAS.worcester, href: '/service-areas/worcester-county/', note: 'Storefronts, office parks, medical buildings and managed properties. Commercial first, with select residential work.' },
+      ].map(({ a, href, note }, i) => (
+        <a class="card area" href={href} data-reveal data-delay={String(i * 0.12)}>
+          <span class="tag">{a.focus}</span>
+          <h2>{a.name}</h2>
+          <p>{note}</p>
+          <ul class="ticks">{a.towns.map((t) => <li>{t}</li>)}</ul>
+          <span class="go">{a.name} service area →</span>
+        </a>
+      ))}
+    </div>
+    <div class="wrap"><p class="mute" style="margin-top:24px">Don’t see your town? <a href="/contact/">Ask us</a> — if it’s near a town above, we can usually help. <span class="ph">[Confirm full town list]</span></p></div>
+  </section>
+  <Band title="In one of our areas?" text="Get a free written quote for your home or business." />
+</Base>
+<style>
+  .areas { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .area { display: flex; flex-direction: column; color: var(--text); padding: 38px 32px; }
+  .area h2 { margin-bottom: 18px; }
+  .go { margin-top: auto; font: 700 16px/1 var(--display); letter-spacing: 2px; text-transform: uppercase; color: var(--gold-hi); }
+  @media (max-width: 800px) { .areas { grid-template-columns: 1fr; } }
+</style>

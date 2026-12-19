@@ -1,0 +1,12 @@
+---
+import { SITE } from '../data/site';
+// Only confirmed items render. Unconfirmed ones show as visible placeholders so they get filled before launch.
+const items = [
+  SITE.insured ? 'Fully insured' : null,
+  SITE.guarantee ? 'Satisfaction guaranteed' : null,
+  'Trained, uniformed crews',
+  'Free written quotes',
+  'Berkshires & Worcester County',
+].filter(Boolean);
+---
+<div class="trustbar"><div class="wrap chips">{items.map((i) => <span>{i}</span>)}</div></div>

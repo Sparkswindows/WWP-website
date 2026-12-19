@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+import { SITE } from '../data/site';
+---
+<Base title="Thanks — We Got Your Request | Window Washing Pro" description="Thanks for your quote request. Window Washing Pro will reply within one business day with a written price for your home or business.">
+  <meta slot="head" name="robots" content="noindex" />
+  <section class="section"><div class="wrap narrow center">
+    <h1 style="font-size:clamp(44px,6vw,80px)">Request received.</h1>
+    <p class="lead" style="margin:24px auto">We’ll reply within one business day with a written price. Need us sooner? Call <a href={SITE.phoneHref}>{SITE.phone}</a>.</p>
+    <a class="btn btn-ghost" href="/">Back to home</a>
+  </div></section>
+</Base>

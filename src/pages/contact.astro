@@ -1,0 +1,83 @@
+---
+import Base from '../layouts/Base.astro';
+import Eyebrow from '../components/Eyebrow.astro';
+import { SITE, ALL_TOWNS } from '../data/site';
+import { crumbs } from '../data/schema';
+---
+<Base
+  title="Request a Free Window Cleaning Quote | Window Washing Pro"
+  description="Request a free window cleaning quote for your home in the Berkshires or business in Worcester County. Written price, usually within one business day."
+  schema={[crumbs([['Request a Quote', '/contact/']])]}
+>
+  <section class="section hero-lite">
+    <div class="wrap qgrid">
+      <div>
+        <h1>Request a free window cleaning quote</h1>
+        <p class="lead" style="margin:22px 0">Tell us about the property and we’ll reply with a written price, usually within one business day.</p>
+        <p><strong style="color:var(--silver-hi)">Prefer to talk?</strong><br /><a class="big" href={SITE.phoneHref}>{SITE.phone}</a></p>
+        <p><a href={`mailto:${SITE.email}`}>{SITE.email}</a></p>
+        <p class="mute">Serving {ALL_TOWNS.join(', ')} and nearby towns.</p>
+      </div>
+
+      <form class="card qform" method="POST" action="/api/quote">
+        <Eyebrow text="Quote request" />
+        <div class="seg" role="radiogroup" aria-label="Property type">
+          <label><input type="radio" name="type" value="residential" checked /> <span>Home</span></label>
+          <label><input type="radio" name="type" value="commercial" /> <span>Business</span></label>
+        </div>
+        <div class="row">
+          <label>Full name<input name="name" required autocomplete="name" /></label>
+          <label>Phone<input name="phone" type="tel" required autocomplete="tel" /></label>
+        </div>
+        <label>Email<input name="email" type="email" required autocomplete="email" /></label>
+        <label>Property address or town<input name="address" required autocomplete="street-address" /></label>
+        <label class="biz">Company name<input name="company" autocomplete="organization" /></label>
+        <div class="row">
+          <label class="res">Package
+            <select name="package"><option value="">Not sure</option><option value="silver">Silver</option><option value="gold">Gold</option><option value="sapphire">Sapphire</option></select>
+          </label>
+          <label class="biz">How often
+            <select name="frequency"><option>One-time</option><option>Weekly</option><option>Biweekly</option><option>Monthly</option><option>Quarterly</option></select>
+          </label>
+          <label>Approx. windows or stories<input name="size" /></label>
+        </div>
+        <label>Anything else?<textarea name="message" rows="4"></textarea></label>
+        <label class="hp" aria-hidden="true">Leave this empty<input name="website" tabindex="-1" autocomplete="off" /></label>
+        <button class="btn btn-primary" type="submit">Send quote request</button>
+        <p class="mute" style="margin:0">We only use your details to reply to this request. <a href="/privacy/">Privacy</a></p>
+      </form>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const f = document.querySelector<HTMLFormElement>('.qform')!;
+  const q = new URLSearchParams(location.search);
+  const sync = () => f.dataset.type = (f.querySelector<HTMLInputElement>('input[name=type]:checked')!).value;
+  if (q.get('type') === 'commercial') (f.querySelector('input[value=commercial]') as HTMLInputElement).checked = true;
+  if (q.get('package')) (f.querySelector('select[name=package]') as HTMLSelectElement).value = q.get('package')!;
+  f.addEventListener('change', sync); sync();
+</script>
+
+<style>
+  .hero-lite { border-top: 0; background: linear-gradient(180deg, #0d0f11, var(--black)); }
+  h1 { font-size: clamp(40px, 5.4vw, 68px); font-weight: 800; }
+  .big { font: 800 34px/1.2 var(--display); letter-spacing: 1px; }
+  .qgrid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: start; }
+  .qform { display: grid; gap: 16px; padding: 34px 30px; }
+  .qform:hover { background: var(--gun); }
+  .row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  label { display: grid; gap: 6px; font: 700 14px/1.2 var(--display); letter-spacing: 1.5px; text-transform: uppercase; color: var(--silver); }
+  input, select, textarea { font: 400 16px/1.4 var(--body); color: var(--silver-hi); background: var(--black); border: 1px solid var(--line); padding: 13px 14px; border-radius: 0; text-transform: none; letter-spacing: 0; min-height: 48px; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--gold); }
+  .seg { display: grid; grid-template-columns: 1fr 1fr; border: 1px solid var(--line); }
+  .seg label { display: block; cursor: pointer; }
+  .seg input { position: absolute; opacity: 0; }
+  .seg span { display: block; text-align: center; padding: 14px; font-size: 16px; letter-spacing: 2px; }
+  .seg input:checked + span { background: var(--gold); color: var(--black); }
+  .seg input:focus-visible + span { outline: 2px solid var(--gold-hi); }
+  .qform[data-type=residential] .biz, .qform[data-type=commercial] .res { display: none; }
+  .hp { position: absolute; left: -9999px; }
+  .qform .btn { width: 100%; }
+  @media (max-width: 860px) { .qgrid, .row { grid-template-columns: 1fr; } }
+</style>

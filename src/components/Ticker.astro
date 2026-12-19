@@ -1,0 +1,9 @@
+---
+const { items } = Astro.props as { items: string[] };
+const row = items.flatMap((t) => [t, '◆']);
+---
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    {[0, 1].map(() => row.map((t) => (t === '◆' ? <i>◆</i> : <span>{t}</span>)))}
+  </div>
+</div>
