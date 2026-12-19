@@ -13,7 +13,12 @@ npm install
 npm run dev        # http://localhost:4321
 npm run build      # output in dist/
 
-## Deploy to Cloudflare Pages
+## Deploy to Cloudflare (Workers — current dashboard flow)
+Workers & Pages → Create → Import a repository → pick this repo.
+Build command: `npm run build` · Deploy command: `npx wrangler deploy` (uses wrangler.jsonc).
+Add the variables below under the Worker's Settings → Variables and Secrets.
+
+## Or: Cloudflare Pages
 1. Push this folder to a GitHub repo.
 2. Cloudflare dashboard → Workers & Pages → Create → Pages → Connect to Git → pick the repo.
 3. Framework preset: Astro. Build command: `npm run build`. Output: `dist`.
